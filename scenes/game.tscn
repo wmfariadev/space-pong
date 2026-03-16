@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://cbjbgvyafljtq"]
+
+[ext_resource type="Script" uid="uid://bg5xidfyib4s0" path="res://scripts/game.gd" id="1_iywne"]
+[ext_resource type="Texture2D" uid="uid://6jxtyslsrayt" path="res://sprites/Fundo1.png" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://bpfqikef0d135" path="res://scenes/player.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://cf2i326153bf6" path="res://scenes/ball.tscn" id="3_lnu2h"]
+[ext_resource type="FontFile" uid="uid://2egpo8sqwa0c" path="res://fonts/BalooThambi2-Bold.ttf" id="4_lbhrr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_iywne"]
+font = ExtResource("4_lbhrr")
+font_size = 250
+font_color = Color(0.3530484, 0.0014981178, 0.74633616, 1)
+outline_size = 5
+outline_color = Color(0.7253444, 0.6578251, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
+size = Vector2(609, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
+size = Vector2(20, 959)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
+size = Vector2(580, 21)
+
+[sub_resource type="LabelSettings" id="LabelSettings_p57ef"]
+font = ExtResource("4_lbhrr")
+font_size = 32
+
+[node name="Game" type="Node2D" unique_id=760398211]
+script = ExtResource("1_iywne")
+metadata/_edit_vertical_guides_ = [540.0]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1371895833]
+texture = ExtResource("1_uwrxv")
+centered = false
+
+[node name="Pongs" type="Label" parent="." unique_id=575348601]
+visible = false
+offset_right = 540.0
+offset_bottom = 960.0
+text = "0"
+label_settings = SubResource("LabelSettings_iywne")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player" parent="." unique_id=1973724102 instance=ExtResource("2_yqjtg")]
+position = Vector2(270, 894)
+collision_mask = 6
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=1698179331]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=1657781247]
+position = Vector2(271.5, -10)
+shape = SubResource("RectangleShape2D_yqjtg")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=830686413]
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=39154738]
+position = Vector2(-10, 479.5)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=139703985]
+position = Vector2(47, 0)
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=458367013]
+position = Vector2(503, 479.4375)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Hole" type="Area2D" parent="." unique_id=1523040062]
+position = Vector2(-4, 0)
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hole" unique_id=1843222229]
+position = Vector2(274, 970.5)
+shape = SubResource("RectangleShape2D_lbhrr")
+debug_color = Color(0.9384739, 0.2133036, 0.33735484, 0.41960785)
+
+[node name="Ball" parent="." unique_id=2129321142 instance=ExtResource("3_lnu2h")]
+position = Vector2(270, 850)
+collision_layer = 2
+collision_mask = 29
+
+[node name="Tutorial" type="Label" parent="." unique_id=1536256739]
+offset_right = 540.0
+offset_bottom = 961.0
+text = "Press 'space' to start"
+label_settings = SubResource("LabelSettings_p57ef")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Positions" type="Node2D" parent="." unique_id=234017452]
+
+[node name="Pos_01" type="Marker2D" parent="Positions" unique_id=536536433]
+position = Vector2(-152, 139)
+
+[node name="Pos_02" type="Marker2D" parent="Positions" unique_id=415922758]
+position = Vector2(-118, 309)
+
+[node name="Pos_03" type="Marker2D" parent="Positions" unique_id=634578318]
+position = Vector2(651, 63)
+
+[node name="Pos_04" type="Marker2D" parent="Positions" unique_id=1317643540]
+position = Vector2(736, 175)
+
+[node name="TimerSpawner" type="Timer" parent="." unique_id=1562164044]
+wait_time = 3.0
+
+[connection signal="body_entered" from="Hole" to="." method="_on_hole_body_entered"]
+[connection signal="timeout" from="TimerSpawner" to="." method="_on_timer_spawner_timeout"]
